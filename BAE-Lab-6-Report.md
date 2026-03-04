@@ -290,11 +290,33 @@ void loop()
 
 # Discussion
 
-The ultrasonic sensor successfully measured distances using sound wave reflection. The Arduino sent a short ultrasonic pulse and measured the time required for the echo to return. This time was converted into distance using the speed of sound equation. The theoretical resolution of the sensing system depends on the timing accuracy of the Arduino and the sensor response time. When the obstacle was moved by approximately one millimeter, the measured distance did not consistently change, indicating that the practical resolution of the system is larger than one millimeter.
+# Discussion
 
-The motors were successfully controlled using the H-Bridge motor driver. Serial commands allowed the robot to move forward, backward, or rotate. Several speed values were tested to determine the minimum speed needed for the motors to begin moving. It was observed that the motors required a speed value near approximately 150–200 in the PWM command range to reliably move forward. Lower values did not provide enough torque to overcome friction and inertia.
+### Question 1: What is the resolution of this sensing system?
 
-The ultrasonic sensor code was then integrated with the motor control code to create a basic collision-avoidance system. When the sensor detected an object closer than 10 cm, the robot stopped moving. This demonstrates how sensor feedback can be used to control robotic motion and prevent collisions.
+The resolution of the sensing system is determined by the ultrasonic sensor timing and the Arduino’s ability to measure the echo pulse duration. The HC-SR04 calculates distance using the speed of sound and the measured time of the returning echo. Because the Arduino measures time in microseconds and the speed of sound used in the program is approximately 0.0343 cm/µs, the theoretical resolution of the system is on the order of a few millimeters. In practice, the effective resolution is slightly larger due to noise, environmental conditions, and sensor limitations. Therefore, the sensing system can reliably detect changes in distance on the scale of a few millimeters rather than fractions of a millimeter.
+
+---
+
+### Question 2: Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
+
+When the obstacle was moved by approximately one millimeter, the readings from the ultrasonic sensor did not consistently change. The values tended to fluctuate slightly or remain the same between measurements. This indicates that the sensor does not reliably detect changes as small as one millimeter. Instead, the sensor provides more stable readings when the distance changes by several millimeters or centimeters. Therefore, while the system can measure distance reasonably well for robotic navigation, it is not precise enough to detect extremely small movements at the millimeter level.
+
+---
+
+### Question 3: What is the minimum speed number for the motors to move forward?
+
+During testing of the motor control program, several PWM speed values were attempted to determine the minimum value required for the motors to begin moving. It was observed that the motors did not rotate at very low speed values because the torque produced was not sufficient to overcome friction and inertia in the motor and drivetrain. The motors began to move reliably when the speed command was approximately in the range of 150–200. Below this value, the motors either moved inconsistently or did not move at all. Therefore, the minimum effective speed value for forward motion was determined to be approximately 150.
+
+---
+
+### System Performance and Integration
+
+After testing the ultrasonic sensor and motor control independently, both systems were combined into a single program. The ultrasonic sensor continuously measured the distance to objects in front of the robot while the motors were controlled through serial commands. The code was modified so that if the measured distance became less than 10 cm, the motors would immediately stop. This created a basic collision-avoidance system.
+
+The integration of sensing and motor control demonstrates a fundamental robotics concept: feedback control. The robot uses sensor data to make decisions about its movement. If an obstacle is detected within the defined threshold distance, the program overrides motor commands and stops the robot to prevent a collision. This type of control system is similar to those used in many real-world applications such as automated vehicles, robotic navigation systems, and industrial automation.
+
+Overall, the experiment demonstrated how sensor measurements can be used to control actuator behavior and how combining multiple subsystems allows a robot to interact intelligently with its environment.
 
 ---
 
