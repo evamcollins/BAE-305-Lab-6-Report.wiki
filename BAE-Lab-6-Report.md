@@ -290,8 +290,6 @@ void loop()
 
 # Discussion
 
-# Discussion
-
 ### Question 1: What is the resolution of this sensing system?
 
 The resolution of the sensing system is determined by the ultrasonic sensor timing and the Arduino’s ability to measure the echo pulse duration. The HC-SR04 calculates distance using the speed of sound and the measured time of the returning echo. Because the Arduino measures time in microseconds and the speed of sound used in the program is approximately 0.0343 cm/µs, the theoretical resolution of the system is on the order of a few millimeters. In practice, the effective resolution is slightly larger due to noise, environmental conditions, and sensor limitations. Therefore, the sensing system can reliably detect changes in distance on the scale of a few millimeters rather than fractions of a millimeter.
