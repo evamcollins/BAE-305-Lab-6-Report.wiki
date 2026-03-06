@@ -268,8 +268,9 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 ## Part 1 – Ultrasonic Sensor Code Modifications
 
+<img width="500" height="250" alt="Screenshot 2026-03-06 111526" src="https://github.com/user-attachments/assets/29324d9f-28a3-4d93-8f41-cb131d287074" />
 
-Figure 1: Schematic of Circuit for Part 1 (Figure from Sparkfun Inventor's Kit Manual)
+____Figure 1: Schematic of Circuit for Part 1 (Figure from Sparkfun Inventor's Kit Manual)____
 
 The provided ultrasonic sensor code was modified by changing the pin assignments used to connect the HC-SR04 sensor to the Arduino. In the original example code, the trigger and echo pins were set to pins 9 and 10. In the modified version, the trigger pin was reassigned to pin 11 and the echo pin was reassigned to pin 12 so that the wiring would be compatible with the rest of the robot circuitry. Other than the pin changes, the logic of the program remained the same. The sensor still sends an ultrasonic pulse, measures the return time using pulseIn(), calculates the distance using the speed of sound, and prints the measured distance to the serial monitor.
 
@@ -335,7 +336,10 @@ void loop()
 
 ## Part 2 – Motor Control Code Modifications
 
-Figure 2 & 3: Schematic and Built circuit for Part 2 (Schematic from Sparkfun Inventor's Kit Manual)
+<img width="500" height="370" alt="Screenshot 2026-03-06 112720" src="https://github.com/user-attachments/assets/cfc11615-41de-43e0-8462-bb05ab3d31d2" />
+<img width="400" height="370" alt=IMG_0564" src="https://github.com/user-attachments/assets/5a94720f-540c-439a-b305-da2ad65a6e16" />
+
+__Figures 2 & 3: Schematic and Built circuit for Part 2 (Schematic from Sparkfun Inventor's Kit Manual)__
 
 We modified the provided motor control program from the SparkFun Inventor’s Kit to integrate the ultrasonic distance sensor and implement obstacle detection. We added additional variables for the ultrasonic trigger and echo pins, as well as variables to store the measured duration and calculated distance. We added code inside the main loop to continuously trigger the ultrasonic sensor, measure the return echo time, and calculate the distance to nearby objects. We then introduced a safety condition that checks whether the measured distance is less than 10 cm. If this condition is met, the program calls the stopMotors() function, which sets both motors to zero speed and immediately stops the robot. The modified code also introduced three selectable motor speed levels (slow, medium, and fast) controlled through serial commands. These modifications allow the robot to move using serial input while also automatically stopping when an obstacle is detected.
 
