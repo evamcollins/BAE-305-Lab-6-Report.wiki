@@ -9,7 +9,7 @@
 
 The goal of this laboratory experiment was to learn how sensors and actuators can be used together to control the motion of a robotic system. In this lab we used an ultrasonic sensor to measure the distance between the robot and nearby objects and a motor driver to control two motors attached to the robot wheels. These components allowed the robot to detect obstacles and adjust its movement accordingly.
 
-During the lab, the ultrasonic sensor was programmed to send a pulse of sound and measure the time required for the signal to return. This time was used to calculate distance. The motors were then controlled through serial commands to move forward, backward, and turn at different speeds. Finally, the programs were combined so that the robot would automatically stop when an obstacle was detected within 10 cm. The results demonstrated how sensors and actuators can work together to create a simple collision-avoidance robotic system.
+During the lab, the ultrasonic sensor was programmed to send a pulse of sound and measure the time required for the signal to return. This time was used to calculate distance. The motors were then controlled through serial commands to move forward, backward, left and right at different speeds. Finally, the programs were combined so that the robot would automatically stop when an obstacle was detected within 10 cm. The results demonstrated how sensors and actuators can work together to create a simple collision-avoidance robotic system.
 
 ---
 
@@ -106,7 +106,7 @@ void loop()
 
 # Part 2 – Motor Control
 
-The motors were connected to the TB6612FNG motor driver. The driver allows the Arduino to control both the speed and direction of each motor using PWM signals. Serial commands were used to move the robot forward, backward, and turn.
+The motors were connected to the TB6612FNG motor driver. The driver allows the Arduino to control both the speed and direction of each motor using PWM signals. Serial commands were used to move the robot forward, backward, left, and right. 
 
 ## Provided Motor Code
 
@@ -277,7 +277,10 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 # Results
 
-## Modified Ultrasonic Sensor Code
+##Part 1 – Ultrasonic Sensor Code Modifications
+
+
+The provided ultrasonic sensor code was modified by changing the pin assignments used to connect the HC-SR04 sensor to the Arduino. In the original example code, the trigger and echo pins were set to pins 9 and 10. In the modified version, the trigger pin was reassigned to pin 11 and the echo pin was reassigned to pin 12 so that the wiring would be compatible with the rest of the robot circuitry. Other than the pin changes, the logic of the program remained the same. The sensor still sends an ultrasonic pulse, measures the return time using pulseIn(), calculates the distance using the speed of sound, and prints the measured distance to the serial monitor.
 
 ```cpp
 // modified ultrasonic sensor code
@@ -339,7 +342,9 @@ void loop()
 
 ---
 
-## Modified Motor Code
+## Part 2 – Motor Control Code Modifications
+
+The provided motor control program from the SparkFun Inventor’s Kit was modified to integrate the ultrasonic distance sensor and implement obstacle detection. Additional variables were added for the ultrasonic trigger and echo pins, as well as variables to store the measured duration and calculated distance. Code was added inside the main loop to continuously trigger the ultrasonic sensor, measure the return echo time, and calculate the distance to nearby objects. A safety condition was then introduced that checks whether the measured distance is less than 10 cm. If this condition is met, the program calls the stopMotors() function, which sets both motors to zero speed and immediately stops the robot. The modified code also introduced three selectable motor speed levels (slow, medium, and fast) controlled through serial commands. These modifications allow the robot to move using serial input while also automatically stopping when an obstacle is detected.
 
 ```cpp
 //*
