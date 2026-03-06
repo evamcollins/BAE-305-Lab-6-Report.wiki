@@ -277,7 +277,7 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 # Results
 
-##Part 1 – Ultrasonic Sensor Code Modifications
+## Part 1 – Ultrasonic Sensor Code Modifications
 
 
 The provided ultrasonic sensor code was modified by changing the pin assignments used to connect the HC-SR04 sensor to the Arduino. In the original example code, the trigger and echo pins were set to pins 9 and 10. In the modified version, the trigger pin was reassigned to pin 11 and the echo pin was reassigned to pin 12 so that the wiring would be compatible with the rest of the robot circuitry. Other than the pin changes, the logic of the program remained the same. The sensor still sends an ultrasonic pulse, measures the return time using pulseIn(), calculates the distance using the speed of sound, and prints the measured distance to the serial monitor.
