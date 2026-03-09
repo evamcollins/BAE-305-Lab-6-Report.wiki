@@ -524,7 +524,7 @@ When the obstacle was moved by approximately one millimeter, the readings from t
 
 ### Question 3: What is the minimum speed number for the motors to move forward?
 
-During testing of the motor control program, several PWM speed values were attempted to determine the minimum value required for the motors to begin moving. It was observed that the motors did not rotate at very low speed values because the torque produced was not sufficient to overcome friction and inertia in the motor and drivetrain. The motors began to move reliably when the speed command was approximately in the range of 150–200. Below this value, the motors either moved inconsistently or did not move at all. Therefore, the minimum effective speed value for forward motion was determined to be approximately 150.
+During testing of the motor control program, several PWM speed values were attempted to determine the minimum value required for the motors to begin moving. It was observed that the motors did not rotate at very low speed values because the torque produced was not sufficient to overcome friction and inertia in the motor and drivetrain. The motors began to move reliably when the speed command was approximately in the range of 80–255. Below this value, the motors either moved inconsistently or did not move at all. Sometimes we could get the motors to move at a value of 60, but it was not consistent. Therefore, the minimum speed value for forward motion was determined to be approximately 60. Since it was inconsistent, we set our motor speed settings to 80 for the slow speed, 150 for the medium speed, and 255 for the fast speed.
 
 ---
 
